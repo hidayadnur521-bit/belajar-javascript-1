@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>javaScript</title>
+  </head>
+  <body>
+    <h2>contoh IF</h2>
+    <script>
+        let usia = prompt("Berapa usia anda?", 0);
+        usia = parseInt(usia);
+
+        if (usia >=18 {document.write("<p>usia"+usia+"tahun: sudah dewasa </p>"); }
+    </script>
+  </body>

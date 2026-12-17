@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>DOM</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 20px;
+        }
+        .error {
+          color: red;
+          font-size: 14px;
+        }
+        .hobi-box {
+          margin-top: 10px;
+          padding: 10px;
+          background: #f1f1f1;
+          border-radius: 5px;
+        }
+    </style>
+  </head>
+
+  <body>
+    <h2>contoh penggunaan DOM</h2>
+    <p>
+        Masukkan beberapa hobi anda satu per satu. setiap kali anda klik tombol
+        <b>Tambah</b>
+        maka hobi akan disimpan lalu ditampilkan dalam daftar.
+    </p>
+    <input type="text" id="inputHobi" placeholder="Masukkan hobi. . ." />
+    <button id="btnTambah">Tambah</button>
+    <p id="errormsg" class="error"></p>
+    <h3>daftar hobi</h3>
+    <div id="daftarhobi" class="hobi-box"></div>
+
+    <script>
+        // array untuk menyimpan hobi
+        let listhobi = [];
+        const inputHobi = document.getElementById("inputHobi");
+        const btnTambah = document.getElementById("btnTambah");
+        const daftarhobi = document.getElementById("daftarhobi");
+        const errormsg = document.getElementById("errormsg");
+
+        // Event klik untuk tombol tambah
+        btnTambah.addEventListener("click", function(){
+            let hobi = inputHobi.value.trim();
+
+            // validasi: input tidak boleh kosong 
+            if (hobi === ""){
+                errormsg.textContent = "hobi tidak boleh kosong!";
+                return;
+            }
+
+            // hapus error jika valid
+            errormsg.textContent = "";
+
+            // simpan hobi ke array
+            listhobi.push(hobi);
+
+            //reset input
+            inputHobi.value = "";
+
+            // tampilkan ulang daftar hobi dengan LOOP
+            daftarhobi.innerHTML = "";
+
+            for (let i = 0; i < listhobi.length; i++) {
+                daftarhobi.innerHTML += (i + 1) + ". " + listhobi[i] + "<br>";
+            }
+        });
+    </script>
+  </body>
+</html>

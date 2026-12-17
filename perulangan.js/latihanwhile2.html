@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF8" />
+  <meta name="viewport"
+content="width=device-width,initial-scale=1.0" />
+  <title>program penjumlahan</title>
+</head>
+<body>
+ <h2>program penjumlahan</h2>
+ <script>
+    let total =0;
+    let angka = Number(prompt("Masukkan angka (ketik 0 untuk berhenti):"));
+
+    while (angka !==0) {
+     total += angka;
+     angka = Number(prompt("Masukkan angka (ketik 0 untuk berhenti):"));
+    }
+
+    document.write("Total penjumlahan adalah: " + total);
+ </script>
+</body>
+</html>

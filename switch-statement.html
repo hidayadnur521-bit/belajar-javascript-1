@@ -1,0 +1,46 @@
+<!DOCTYPE <html
+ Lang="id">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>JavaScript</title>
+</head>
+<body>
+<h2>Contoh SWITCH CASE</h2>
+<script>
+let hari = prompt("Sekarang hari apa?");
+hari = hari.toLowerCase();
+
+switch (hari) {
+case "senin":
+urutan = 1;
+break;
+case "selasa":
+urutan = 2;
+break;
+case "rabu":
+urutan = 3;
+break;
+case "kamis":
+urutan = 4;
+break;
+case "jumat":
+urutan = 5;
+break;
+case "sabtu":
+urutan = 6;
+break;
+case "minggu":
+urutan = 7;
+break;
+default:
+urutan = 0;
+}
+hari = hari.toUpperCase();
+document.write("<p>" + hari + " adalah hari ke-" + urutan + "<p>");
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta> charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>javaScript</title>
+    </head>
+    <body>
+       <h2>contoh IF...ELSE IF...ELSE</h2>
+       <script>
+        let suhu = prompt("berapa suhu ruangan saat ini?", 0);
+        suhu = parseInt(suhu);
+
+        if (suhu < 20){  
+            document.write("<p>suhu" + "c: dingin </P>" );
+        } else if (suhu >= 20 && suhu <= 29) { 
+            document.write("<p>suhu " + suhu + "c: sejuk</p>");
+        } else  { 
+            document.write("<P>suhu " + suhu + "c: panas</p>");
+        }
+    </script>
+    </body>
+</html>

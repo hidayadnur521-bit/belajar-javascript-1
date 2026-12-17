@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANIMASI</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #2c3e50;
+      }
+      #foto {
+        width: 200px;
+        border-radius: 10px;
+        transition: transform 0.4s, opacity 0.4s;
+        cursor: pointer;
+      }
+      #foto:hover {
+        transform: scale(1.2) rotate(3deg);
+      }
+      .hilang {
+        opacity: 0.1;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Animasi Pada Gambar</h2>
+    <p>Arahkan mouse ke gambar untuk zoom, Klik gambar untuk efek fade.</p>
+    <br />
+    <img
+     src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80"
+     id="foto"
+     alt="Gambar contoh"
+    />
+    <script>
+      const gambar = document.getElementById("foto");
+      gambar.addEventListener("click", function (){
+        if (!gambar.classList.contains("hilang")) {
+            gambar.classList.add("hilang");
+        } else {
+            gambar.classList.remove("hilang");
+        }
+      });
+    </script>
+  </body>
+</html>

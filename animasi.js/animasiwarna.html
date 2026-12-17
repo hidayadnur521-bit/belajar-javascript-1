@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANIMASI</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      h2 {
+        color: #2c3e50;
+      }
+      .kotak {
+        width: 150px;
+        height: 150px;
+        background-color: #3498db;
+        transition: background-color 0.5s;
+        border-radius: 8px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>ANIMASI transisi Warna</h2>
+    <p>Arahkan mouse ke kotak untuk melihat perubahan Warna.</p>
+    <div class="kotak" id="box"></div>
+    <script>
+        const box = document.getElementById("box");
+        box.addEventListener("mouseenter", function () {
+            box.style.backgroundColor = "#e67e22";
+        });
+        box.addEventListener("mouseleave", function () {
+            box.style.backgroundColor = "#3498db";
+        });
+    </script>
+  </body>
+</html>

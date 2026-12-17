@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Form kontak Belajar Pintar.">
+    <title>Kontak - Belajar Pintar</title>
+    <link rel="stylesheet" href="css_TA/style.css">
+    <script src="javascript_TA/script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>Kontak Belajar Pintar</h1>
+            <p>Kirim Pertanyaan atau Saran Anda</p>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="materi.html">Isu SDG 4</a>
+        <a href="tips.html">Tips Belajar</a>
+        <a href="tentang.html">Tentang</a>
+        <a class="active" href="kontak.html">Kontak</a>
+    </nav>
+
+    <main class="container">
+        <section class="page-heading reveal">
+            <p class="eyebrow">Hubungi Kami</p>
+            <h2>Masukan untuk Pendidikan yang Lebih Baik</h2>
+            <p>Sampaikan ide atau pertanyaan Anda. Semua kolom wajib diisi.</p>
+        </section>
+
+        <section class="contact-grid reveal" aria-label="Informasi kontak dan form">
+            <aside class="content-section">
+                <h2>Kenapa Menghubungi Kami?</h2>
+                <ul>
+                    <li>Meminta penjelasan materi</li>
+                    <li>Memberi saran website</li>
+                    <li>Berbagi kegiatan pendidikan</li>
+                </ul>
+            </aside>
+
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Nama</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                    <p class="form-error" id="nameError" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <p class="form-error" id="emailError" aria-live="polite"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Pesan</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <p class="form-error" id="messageError" aria-live="polite"></p>
+                </div>
+
+                <button class="submit-button" type="submit">Kirim Pesan</button>
+                <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 penanganan Iklim</p>
+    </footer>
+</body>
+</html>

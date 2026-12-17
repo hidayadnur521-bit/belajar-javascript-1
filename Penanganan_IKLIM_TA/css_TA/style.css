@@ -1,0 +1,195 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.site-header {
+    padding: 20px;
+    text-align: center;
+    color: white;
+    background-color: #2463a6;
+}
+
+.site-header h1,
+.site-header p {
+    margin: 5px 0;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    background-color: #173e69;
+}
+
+.main-nav a {
+    margin: 5px;
+    padding: 8px 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: white;
+    color: #173e69;
+}
+
+.hero,
+.card-grid,
+.stats-grid,
+.contact-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.hero {
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+    padding: 20px;
+    background-color: white;
+}
+
+.hero img {
+    width: 100%;
+}
+
+.card-grid,
+.stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.contact-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.card,
+.stat-card,
+.content-section,
+.source-box,
+.page-heading,
+.accordion,
+.contact-form {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: white;
+}
+
+.card,
+.stat-card {
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    color: #2463a6;
+    font-size: 25px;
+}
+
+.eyebrow {
+    color: #2463a6;
+    font-weight: bold;
+}
+
+.button,
+.submit-button {
+    display: inline-block;
+    border: none;
+    padding: 10px 15px;
+    background-color: #2463a6;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.accordion-button {
+    width: 100%;
+    border: none;
+    padding: 10px;
+    text-align: left;
+    background-color: #e8f0f8;
+    cursor: pointer;
+}
+
+.accordion-panel {
+    padding: 5px 10px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+}
+
+.form-error {
+    min-height: 18px;
+    color: red;
+}
+
+.form-status {
+    color: green;
+    font-weight: bold;
+}
+
+.site-footer {
+    padding: 12px;
+    text-align: center;
+    color: white;
+    background-color: #173e69;
+}
+
+.reveal {
+    opacity: 0;
+}
+
+.reveal.visible {
+    opacity: 1;
+}
+
+/* Breakpoint tablet */
+@media (max-width: 768px) {
+    .hero,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+    }
+}
+
+/* Breakpoint ponsel */
+@media (max-width: 480px) {
+    .card-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-nav a {
+        width: 40%;
+        text-align: center;
+    }
+}

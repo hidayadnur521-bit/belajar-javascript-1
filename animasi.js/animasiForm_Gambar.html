@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kartu Profil - Kelompok Jerapah</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            color: #23304a;
+            background: #f1f5fb;
+        }
+
+        main {
+            max-width: 430px;
+            margin: auto;
+        }
+
+        .kartu,
+        .identitas {
+            padding: 24px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 24px #263b601a;
+        }
+
+        .kartu {
+            text-align: center;
+            transition: b=ackground-color .5s;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #3156a3;
+        }
+
+        p {
+            color: #667085;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+            text-align: left;
+        }
+
+        input,
+        select,
+        button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e2;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #5279d3;
+            outline: 2px solid #5279d333;
+        }
+
+        button {
+            border: 0;
+            background: #5279d3;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3e61b6;
+        }
+
+        #pesanValidasi {
+            min-height: 18px;
+            margin: 0;
+            color: #bd3948;
+        }
+
+        #hasil {
+            display: none;
+            margin-top: 20px;
+        }
+
+        #fotoProfil {
+            position: relative;
+            left: -100px;
+            width: 130px;
+            height: 130px;
+            border: 4px solid white;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: filter .4s, transform .3s;
+        }
+
+        #fotoProfil:hover {
+            transform: scale(1.08);
+        }
+
+        .abu-abu {
+            filter: grayscale(100%);
+        }
+
+        .identitas {
+            margin-top: 16px;
+        }
+
+        .identitas h2 {
+            margin: 0 0 6px;
+            color: #3156a3;
+        }
+
+        .identitas p {
+            margin: 8px 0;
+            font-size: .92rem;
+        }
+
+        @media (max-width: 380px) {
+
+            .identitas,
+            .kartu {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="kartu" id="kartuUtama">
+            <h1>Generator Kartu Profil</h1>
+            <p>Isi nama dan pilih tema kartu.</p>
+            <form id="formProfil">
+                <label for="inputNama">Nama lengkap</label>
+                <input id="inputNama" type="text" placeholder="Masukkan nama lengkap">
+                <label for="pilihWarna">Warna kartu</label>
+                <select id="pilihWarna">
+                    <option value="#ffffff">Putih</option>
+                    <option value="#e8f8f5">Hijau mint</option>
+                    <option value="#fef9e7">Kuning lembut</option>
+                    <option value="#ebf5fb">Biru langit</option>
+                </select>
+                <p id="pesanValidasi"></p>
+                <button type="submit">Tampilkan Kartu</button>
+            </form>
+            <div id="hasil">
+                <img id="fotoProfil" alt="Gambar profil"
+                    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23b9d1ff'/%3E%3Ccircle cx='100' cy='75' r='42' fill='%23f1c7a6'/%3E%3Cpath d='M58 75c0-58 84-68 84 0-22-12-30-24-36-38-11 17-28 27-48 38' fill='%233b3448'/%3E%3Cpath d='M25 200c4-48 34-72 75-72s71 24 75 72' fill='%235b65b8'/%3E%3C/svg%3E">
+                <h2 id="teksSambutan"></h2>
+                <small>Klik gambar untuk efek hitam-putih.</small>
+            </div>
+        </section>
+        <section class="identitas">
+            <h2>🦒 Kelompok Jerapah</h2>
+            <p>Joao Miguel Ximenes Araujo Ribeiro — NPM 262102007</p>
+            <p>Muhamad Nur Iman Hidayad — NPM 262102023</p>
+        </section>
+    </main>
+    <script>
+        const form = document.getElementById("formProfil");
+        const nama = document.getElementById("inputNama");
+        const hasil = document.getElementById("hasil");
+        const gambar = document.getElementById("fotoProfil");
+        let animasiGambar;
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (nama.value.trim() === "") {
+                document.getElementById("pesanValidasi").textContent = "Nama wajib diisi!";
+                nama.focus();
+                return;
+            }
+            document.getElementById("pesanValidasi").textContent = "";
+            document.getElementById("kartuUtama").style.backgroundColor = document.getElementById("pilihWarna").value;
+            document.getElementById("teksSambutan").textContent = "Halo, " + nama.value.trim() + "! Selamat berkarya.";
+            hasil.style.display = "block";
+            clearInterval(animasiGambar);
+            let posisi = -100;
+            gambar.style.left = posisi + "px";
+            animasiGambar = setInterval(function () {
+                posisi += 5;
+                gambar.style.left = posisi + "px";
+                if (posisi >= 0) clearInterval(animasiGambar);
+            }, 15);
+        });
+
+        gambar.addEventListener("click", function () {
+            gambar.classList.toggle("abu-abu");
+        });
+    </script>
+</body>
+
+</html>

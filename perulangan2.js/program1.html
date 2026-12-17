@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      #btnhover {
+        padding: 10px 20px;
+        background-color:#3498db;
+        color:white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      #btnhover.hovered {
+        background-color: #2ecc71;
+      }
+
+      .error {
+        color: red;
+        font-size: 14px;
+      }
+
+      .success {
+        color: green;
+        font-size: 16px;
+        margin-top:10px;
+      }
+    
+    </style>
+  </head>
+
+  <body>
+    <h2>contoh event klik, hover serta validasi form</h2>
+    <br /><br />
+    <button id="btnclick">klik saya</button>
+    <p id="clickmessage"></p>
+    <br />
+    <button id="btnhover">arahkan kursor ke saya</button>
+    <p id="hovermessage"></p>
+    <br />
+    <hr />
+    <br />
+    <h3>Formulir pendaftaran</h3>
+    <form id="myform">
+      <label>nama:</label><br />
+      <input type="text" id="nama" /><br />
+      <span id="namaError" class="error"></span>
+      <br /><br />
+      <label>email:</label><br />
+      <input type="text" id="email" /><br />
+      <span id="emailError" class="error"></span>
+      <br /><br />
+      <button type="submit">submit</button>
+    </form>
+    <p id="formSuccess" class="success"></p>
+
+    <script>
+      // ================== EVENT KLIK ==================
+      const btnclick = document.getElementById("btnclick");
+      const clickmessage = document.getElementById("clickmessage");
+
+      btnclick.addEventListener("click", function (){
+        clickmessage.textContent ="tombol berhasil diklik!";
+      });
+
+      // ================== EVENT HOVER ==================
+      const btnhover = document.getElementById("btnhover");
+      const hovermessage = document.getElementById("hovermessage");
+
+      btnhover.addEventListener("mouseover", function (){
+        btnhover.classList.add("hovered");
+        hovermessage.textContent = "mouse sedang di atas tombol";
+      });
+
+      btnhover.addEventListener("mouseout", function (){
+        btnhover.classList.remove("hovered");
+        hovermessage.textContent = "mouse sudah keluar dari tombol.";
+      });
+
+      //================== VALIDASI FORM ==================
+      const form = document.getElementById("myform");
+      const nama = document.getElementById("nama");
+      const email = document.getElementById("email");
+      const namaerror = document.getElementById("namaError");
+      const emailError = document.getElementById("emailError");
+      const formSuccess = document.getElementById("formSuccess");
+
+      form.addEventListener("submit", function (e){
+        e.preventDefault();
+        let valid = true;
+        formSuccess.textContent = "";
+
+        // validasi nama
+        if (nama.value.trim() === "") {
+          namaerror.textContent = "nama wajib diisi!";
+          valid = false;
+         } else {
+           namaerror.textContent = "";
+         }
+
+         //validasi email sederhana
+         if (!email.value.includes("@")) {
+          emailError.textContent = "Email tidak valid!";
+          valid = false;
+         } else {
+          emailError.textContent = "";
+         }
+
+         // jika valid
+         if (valid) {
+           formSuccess.textContent = "Form berhasil dikirim!";
+         }
+        });
+    </script>
+  </body>
+</html>

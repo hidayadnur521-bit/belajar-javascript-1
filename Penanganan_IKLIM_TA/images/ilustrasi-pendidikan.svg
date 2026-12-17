@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" role="img" aria-labelledby="title description">
+  <title id="title">Ilustrasi pendidikan berkualitas</title>
+  <desc id="description">Tiga siswa belajar bersama di depan papan tulis dan buku.</desc>
+  <rect width="620" height="420" rx="24" fill="#edf4fc"/>
+  <rect x="55" y="55" width="510" height="250" rx="14" fill="#ffffff" stroke="#2463a6" stroke-width="8"/>
+  <rect x="90" y="90" width="440" height="180" rx="8" fill="#2463a6"/>
+  <path d="M130 220l80-80 60 55 75-90 125 115" fill="none" stroke="#f4b400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="130" cy="220" r="14" fill="#ffffff"/>
+  <circle cx="210" cy="140" r="14" fill="#ffffff"/>
+  <circle cx="270" cy="195" r="14" fill="#ffffff"/>
+  <circle cx="345" cy="105" r="14" fill="#ffffff"/>
+  <circle cx="470" cy="220" r="14" fill="#ffffff"/>
+  <ellipse cx="310" cy="355" rx="245" ry="28" fill="#d4e2f2"/>
+  <circle cx="225" cy="310" r="36" fill="#8c5a42"/>
+  <path d="M188 310c0-38 74-38 74 0v25h-74z" fill="#173e69"/>
+  <circle cx="310" cy="302" r="38" fill="#d99a72"/>
+  <path d="M270 302c0-42 80-42 80 0v28h-80z" fill="#f4b400"/>
+  <circle cx="395" cy="310" r="36" fill="#7a4e39"/>
+  <path d="M358 310c0-38 74-38 74 0v25h-74z" fill="#2463a6"/>
+  <rect x="185" y="348" width="250" height="22" rx="11" fill="#f4b400"/>
+</svg>
